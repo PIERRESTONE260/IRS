@@ -1,0 +1,180 @@
+/* ============================================================================
+   IBMS - Composants UI (Cartes KPI, Tableaux, Modales, Badges, Loaders)
+   ============================================================================ */
+
+/* Cartes KPI principales du Tableau de Bord */
+.kpi-card {
+  background: var(--ibms-white);
+  border: 1px solid var(--ibms-gray-200);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.4rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+}
+
+.kpi-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ibms-gray-500);
+}
+
+.kpi-value {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--ibms-navy-900);
+  line-height: 1.2;
+  margin-top: 0.25rem;
+}
+
+.kpi-sub {
+  font-size: 0.8rem;
+  color: var(--ibms-gray-500);
+  margin-top: 0.45rem;
+}
+
+/* Cartes & Conteneurs standard */
+.ibms-card {
+  background: var(--ibms-white);
+  border: 1px solid var(--ibms-gray-200);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.ibms-card-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--ibms-gray-200);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ibms-card-body {
+  padding: 1.25rem;
+}
+
+/* Tableaux professionnels */
+.ibms-table thead th {
+  background-color: var(--ibms-gray-50);
+  color: var(--ibms-gray-700);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--ibms-gray-200);
+  padding: 0.75rem 0.9rem;
+  white-space: nowrap;
+}
+
+.ibms-table tbody td {
+  padding: 0.75rem 0.9rem;
+  vertical-align: middle;
+  font-size: 0.88rem;
+  border-bottom: 1px solid var(--ibms-gray-100);
+}
+
+.ibms-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Badges de statut */
+.badge-soft-success {
+  background-color: var(--ibms-success-soft);
+  color: var(--ibms-success);
+  font-weight: 600;
+}
+
+.badge-soft-warning {
+  background-color: var(--ibms-warning-soft);
+  color: var(--ibms-warning);
+  font-weight: 600;
+}
+
+.badge-soft-danger {
+  background-color: var(--ibms-danger-soft);
+  color: var(--ibms-danger);
+  font-weight: 600;
+}
+
+.badge-soft-info {
+  background-color: var(--ibms-info-soft);
+  color: var(--ibms-info);
+  font-weight: 600;
+}
+
+.badge-soft-navy {
+  background-color: #e2e8f0;
+  color: var(--ibms-navy-900);
+  font-weight: 600;
+}
+
+/* Bouton Bleu Nuit */
+.btn-navy {
+  background-color: var(--ibms-navy-900);
+  border-color: var(--ibms-navy-900);
+  color: var(--ibms-white);
+  font-weight: 600;
+}
+
+.btn-navy:hover {
+  background-color: var(--ibms-navy-800);
+  border-color: var(--ibms-navy-800);
+  color: var(--ibms-white);
+}
+
+/* État vide */
+.ibms-empty-state {
+  text-align: center;
+  padding: 2.75rem 1.25rem;
+  color: var(--ibms-gray-500);
+}
+
+.ibms-empty-state i {
+  font-size: 2.5rem;
+  color: var(--ibms-gray-300);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+/* Overlay de chargement initial */
+.ibms-app-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--ibms-navy-900);
+  color: var(--ibms-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}

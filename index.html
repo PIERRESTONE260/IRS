@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>IBMS — Intelligent Business Management System</title>
+  <link rel="manifest" href="manifest.json" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="assets/css/variables.css" rel="stylesheet" />
+  <link href="assets/css/layout.css" rel="stylesheet" />
+  <link href="assets/css/components.css" rel="stylesheet" />
+</head>
+<body>
+  <!-- Écran de chargement initial -->
+  <div id="appLoader" class="ibms-app-loader">
+    <div class="spinner-border text-primary mb-3" style="width: 2.5rem; height: 2.5rem;" role="status"></div>
+    <div class="fw-bold tracking-wide">INTELLIGENT BUSINESS MANAGEMENT SYSTEM</div>
+    <div class="small text-secondary mt-1">Vérification de session et des permissions...</div>
+  </div>
+
+  <!-- Backdrop mobile -->
+  <div id="sidebarBackdrop" class="ibms-sidebar-backdrop"></div>
+
+  <!-- Barre Latérale Gauche -->
+  <aside id="sidebar" class="ibms-sidebar" aria-label="Menu principal">
+    <div class="ibms-sidebar-header">
+      <a href="#dashboard" class="ibms-brand">
+        <div class="ibms-brand-icon">
+          <i class="bi bi-building-gear"></i>
+        </div>
+        <div class="ibms-brand-text">
+          <div class="ibms-brand-title">IBMS SaaS</div>
+          <span class="ibms-brand-sub" id="sidebarCompanyName">Entreprise</span>
+        </div>
+      </a>
+    </div>
+
+    <nav id="sidebarNav" class="ibms-sidebar-nav"></nav>
+
+    <div class="ibms-sidebar-footer">
+      <button type="button" id="btnLogout" class="btn btn-outline-light btn-sm w-100 d-flex align-items-center justify-content-center gap-2">
+        <i class="bi bi-box-arrow-left"></i>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Zone Principale -->
+  <div class="ibms-main">
+    <!-- Topbar -->
+    <header class="ibms-topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button type="button" id="btnToggleSidebar" class="btn btn-light border d-lg-none" aria-label="Ouvrir le menu">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+        <div>
+          <h1 class="h5 fw-bold mb-0 text-dark" id="pageTitle">Tableau de bord</h1>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 gap-md-3">
+        <!-- Sélecteur de devise d'affichage USD / CDF -->
+        <div class="d-flex align-items-center gap-1">
+          <label for="currencySwitcher" class="small text-muted d-none d-md-inline">Devise :</label>
+          <select id="currencySwitcher" class="form-select form-select-sm fw-semibold" style="width: 84px;" aria-label="Devise d'affichage">
+            <option value="USD">USD</option>
+            <option value="CDF">CDF</option>
+          </select>
+        </div>
+
+        <!-- Notifications -->
+        <div class="dropdown">
+          <button class="btn btn-light border position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+            <i class="bi bi-bell"></i>
+            <span id="notifBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end shadow border-0 p-0" style="min-width: 290px;">
+            <div class="p-2 px-3 bg-light border-bottom fw-bold small">Notifications système</div>
+            <div id="notifList" style="max-height: 300px; overflow-y: auto;"></div>
+          </div>
+        </div>
+
+        <!-- Profil Utilisateur -->
+        <div class="d-flex align-items-center gap-2 ps-2 border-start">
+          <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px;">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <div class="d-none d-sm-block lh-1">
+            <div class="small fw-bold text-dark" id="topbarUserName">Utilisateur</div>
+            <span class="badge badge-soft-navy mt-1" style="font-size: 0.68rem;" id="topbarUserRole">Rôle</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenu Dynamique des Modules -->
+    <main id="viewContainer" class="ibms-content"></main>
+  </div>
+
+  <!-- Modale Globale Réutilisable -->
+  <div class="modal fade" id="globalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title fw-bold" id="globalModalTitle">Titre</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body" id="globalModalBody"></div>
+        <div class="modal-footer bg-light" id="globalModalFooter"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conteneur Toasts -->
+  <div id="toastContainer" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 2100;"></div>
+
+  <!-- Librairies Externes Obligatoires -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+  <!-- Application Modulaire -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
